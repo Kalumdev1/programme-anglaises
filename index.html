@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Programme d'anglais 2027</title>
+<style>
+  :root { --bg:#f6f7fb; --card:#ffffff; --text:#1d2330; --muted:#667085; --accent:#0a7d5a; --accent2:#e0a526; --line:#dfe3ea; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1420; --card:#171e2e; --text:#e8ecf4; --muted:#98a2b3; --accent:#3ddc97; --accent2:#f2c14e; --line:#2a3345; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px); }
+  header { text-align:center; padding:28px 20px 8px; }
+  h1 { font-size:1.5rem; margin:0 0 6px; }
+  .sub { color:var(--muted); font-size:.95rem; }
+  .progress { max-width:640px; margin:16px auto 0; padding:0 20px; }
+  .bar { height:10px; background:var(--line); border-radius:99px; overflow:hidden; }
+  .fill { height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .5s ease; }
+  .pct { font-size:.85rem; color:var(--muted); margin-top:6px; text-align:center; }
+
+  .pyramid { max-width:820px; margin:24px auto; padding:0 16px; display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .tier { width:var(--w); opacity:0; transform:translateY(16px); animation:rise .6s ease forwards; animation-delay:var(--d); }
+  @keyframes rise { to { opacity:1; transform:translateY(0); } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 16px; cursor:pointer; transition:transform .2s, box-shadow .2s, border-color .2s; }
+  .card:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,.08); border-color:var(--accent); }
+  .card.done { border-color:var(--accent); background:linear-gradient(90deg,rgba(10,125,90,.12),transparent 70%), var(--card); }
+  .head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+  .mname { font-weight:700; }
+  .mbook { font-size:.78rem; color:var(--accent); font-weight:600; }
+  .focus { font-size:.9rem; color:var(--muted); margin-top:4px; }
+  .body { max-height:0; overflow:hidden; transition:max-height .45s ease; }
+  .card.open .body { max-height:900px; }
+  .body ul { margin:10px 0 0; padding:0; list-style:none; }
+  .body li { display:flex; gap:10px; align-items:flex-start; padding:7px 0; border-top:1px solid var(--line); font-size:.9rem; }
+  .body li input { margin-top:3px; accent-color:var(--accent); }
+  .oral { margin-top:8px; font-size:.85rem; color:var(--accent2); font-weight:600; }
+
+  .section { max-width:820px; margin:0 auto 22px; padding:0 16px; }
+  .section h2 { font-size:1.15rem; margin:0 0 10px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 16px; margin-bottom:10px; cursor:pointer; }
+  .box h3 { font-size:.98rem; margin:0 0 4px; }
+  .box p, .box li { font-size:.9rem; color:var(--muted); margin:4px 0; }
+  .box .inner { max-height:0; overflow:hidden; transition:max-height .4s ease; }
+  .box.open .inner { max-height:600px; }
+  .box ul { padding-left:18px; margin:6px 0 0; }
+  footer { text-align:center; color:var(--muted); font-size:.82rem; padding:10px 20px 30px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Programme d'anglais 2027</h1>
+  <div class="sub">Cambridge Book 1, puis Pick and Choose, puis Tuning in the U.S.A.</div>
+</header>
+
+<div class="progress">
+  <div class="bar"><div class="fill" id="fill"></div></div>
+  <div class="pct" id="pct">0 % terminé</div>
+</div>
+
+<div class="pyramid" id="pyramid"></div>
+
+<section class="section">
+  <h2>Ressources en anglais</h2>
+  <div class="box" onclick="this.classList.toggle('open')">
+    <h3>Écouter et parler (B1) ▸</h3>
+    <div class="inner"><ul>
+      <li>BBC Learning English : 6 Minute English et The English We Speak</li>
+      <li>Écoute une fois, relis le texte, répète 3 phrases à voix haute.</li>
+    </ul></div>
+  </div>
+  <div class="box" onclick="this.classList.toggle('open')">
+    <h3>Business et marketing ▸</h3>
+    <div class="inner"><ul>
+      <li>TED Talks, filtre « Business » et « Marketing »</li>
+      <li>Regarde 5 minutes, résume en 3 phrases à l'oral.</li>
+      <li>HubSpot Blog ou Shopify Blog : un article par semaine, 5 mots notés.</li>
+    </ul></div>
+  </div>
+  <div class="box" onclick="this.classList.toggle('open')">
+    <h3>Drame et IA ▸</h3>
+    <div class="inner"><ul>
+      <li>Une série ou un film en anglais, avec sous-titres anglais (pas français).</li>
+      <li>Un épisode par semaine, redis une scène en anglais.</li>
+    </ul></div>
+  </div>
+  <div class="box" onclick="this.classList.toggle('open')">
+    <h3>Audio pour parler ▸</h3>
+    <div class="inner"><ul>
+      <li>Podcasts : Luke's English Podcast ou English Learning for Curious Minds.</li>
+      <li>Écoute en marchant, arrête-toi après chaque idée pour la répéter.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Conseils à appliquer</h2>
+  <div class="box" onclick="this.classList.toggle('open')">
+    <h3>Oral chaque jour ▸</h3>
+    <div class="inner"><p>Même 5 minutes, à voix haute, pas seulement dans ta tête.</p></div>
+  </div>
+  <div class="box" onclick="this.classList.toggle('open')">
+    <h3>Carnet d'erreurs ▸</h3>
+    <div class="inner"><p>Note tes erreurs récurrentes : prétérit irrégulier, faux amis (<em>diner / dinner</em>, <em>rejoin</em>), noms non comptables.</p></div>
+  </div>
+  <div class="box" onclick="this.classList.toggle('open')">
+    <h3>Ne pas traduire mot à mot ▸</h3>
+    <div class="inner"><p>Demande-toi : « Comment un anglophone dirait-il ça ? »</p></div>
+  </div>
+  <div class="box" onclick="this.classList.toggle('open')">
+    <h3>Procrastination ▸</h3>
+    <div class="inner"><ul>
+      <li>Commence par 5 minutes d'oral.</li>
+      <li>Blocs de 25 minutes, puis 5 minutes de pause, téléphone dans une autre pièce.</li>
+      <li>Même heure chaque jour. Ne rate jamais deux jours de suite.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Tes études et ta marque</h2>
+  <div class="box" onclick="this.classList.toggle('open')">
+    <h3>UNCHK, Développement Web Mobile ▸</h3>
+    <div class="inner"><p>19 h de cours par semaine. Garde l'anglais pour les soirs ou les pauses, et réutilise le vocabulaire informatique (<em>database, API, interface</em>).</p></div>
+  </div>
+  <div class="box" onclick="this.classList.toggle('open')">
+    <h3>ESTM, Sciences de Gestion ▸</h3>
+    <div class="inner"><p>Rentrée le 12 novembre 2026, déjà commencée. Utilise tes cours de gestion comme matière pour l'anglais : <em>cash flow, balance sheet, marketing mix</em>.</p></div>
+  </div>
+  <div class="box open" onclick="this.classList.toggle('open')">
+    <h3>Première marque : KAI'DAH KLOSET ▸</h3>
+    <div class="inner"><p>Une seule marque à la fois. Chaque semaine, écris une phrase en anglais sur KAI'DAH KLOSET : le produit, le client, le prix. En décembre, tu présentes la marque en anglais.</p></div>
+  </div>
+</section>
+
+<footer>Coche chaque tâche chaque soir. La barre avance avec toi.</footer>
+
+<script>
+  const months = [
+    { name:"Janvier 2027", book:"Diagnostic", focus:"Diagnostic complet : lecture, écoute, grammaire, oral.", items:["Lecture, écoute et grammaire générale","Oral : parler de ta journée"], oral:"Oral : ta journée au présent." },
+    { name:"Février 2027", book:"Cambridge Book 1", focus:"Bases : pronoms, be, have, do, présent simple.", items:["Unité 1 : Hello","Unité 2 : Jobs","Unité 3 : People","Unité 4 : Places","Unité 5 : Home","Unité 6 : Habits"], oral:"Oral : décrire ton environnement." },
+    { name:"Mars 2027", book:"Cambridge + InterCom 1", focus:"Prétérit régulier et irrégulier : took, ate, went, bought.", items:["Cambridge unité 7 : Food and drink","Cambridge unité 12 : Personal history","Cambridge unité 15 : Some history","InterCom 1, unité 18 : A Trip to New York"], oral:"Oral : raconter ta journée d'hier." },
+    { name:"Avril 2027", book:"Cambridge Book 1", focus:"Futur : will et going to.", items:["Unité 19 : Plans","Unité 25 : Knowing about the future"], oral:"Oral : parler de tes projets." },
+    { name:"Mai 2027", book:"Cambridge Book 1", focus:"Expressions et sentiments : feelings, problems, instructions.", items:["Unité 23 : Instructions","Unité 26 : Feelings","Unité 29 : Predictions"], oral:"Oral : décrire un problème et donner des conseils." },
+    { name:"Juin 2027", book:"Bilan", focus:"Révision du semestre et bilan mensuel.", items:["Cambridge unités 11, 22 et 32 : révision","Bilan : grammaire, prétérit, oral"], oral:"Oral : bilan de ton semestre." },
+    { name:"Juillet 2027", book:"Pick and Choose", focus:"Lecture d'argumentation : méthode Get Ready.", items:["Pages 14 à 19 : méthode de lecture","Unité Attitudes (pp. 40 à 52)","Unité Chalk and Cheese (pp. 56 à 70)"], oral:"Oral : donner ton opinion sur un texte." },
+    { name:"Août 2027", book:"Pick and Choose", focus:"Lecture et expression écrite.", items:["Unité Images of Courage (pp. 72 à 86)","Unité Then and Now (pp. 88 à 102)"], oral:"Oral : résumer un texte à voix haute." },
+    { name:"Septembre 2027", book:"Tuning in the U.S.A.", focus:"Écoute : dialogues radio, programmes 1 à 6.", items:["Programmes 1 à 3 (will, présent continu, passé continu)","Programmes 4 à 6 (questions inversées, going to, présent parfait)"], oral:"Oral : reformuler un dialogue." },
+    { name:"Octobre 2027", book:"Pick and Choose", focus:"Passé, changements et récits.", items:["Unité The Day My Life Changed (pp. 104 à 118)","Unité The Way Forward (pp. 120 à 134)"], oral:"Oral : raconter un souvenir marquant." },
+    { name:"Novembre 2027", book:"Pick and Choose", focus:"Textes longs et argumentation.", items:["Unité Destinies (pp. 136 à 150)","Unité Made in USA (pp. 152 à 166)"], oral:"Oral : débat simple sur un sujet du texte." },
+    { name:"Décembre 2027", book:"Bilan annuel", focus:"Révision générale et présentation de KAI'DAH KLOSET en anglais.", items:["Révision de tous les temps étudiés","Présentation de KAI'DAH KLOSET en anglais"], oral:"Oral : présente ta marque en 2 minutes." }
+  ];
+
+  const pyramid = document.getElementById('pyramid');
+  const boxes = [];
+  months.forEach((m, i) => {
+    const width = 62 + Math.round(i * (38 / (months.length - 1)));
+    const tier = document.createElement('div');
+    tier.className = 'tier';
+    tier.style.setProperty('--w', width + '%');
+    tier.style.setProperty('--d', (i * 0.08) + 's');
+    const card = document.createElement('div');
+    card.className = 'card';
+    const head = document.createElement('div');
+    head.className = 'head';
+    head.innerHTML = '<span class="mname">' + m.name + '</span><span class="mbook">' + m.book + '</span>';
+    const focus = document.createElement('div');
+    focus.className = 'focus';
+    focus.textContent = m.focus;
+    const body = document.createElement('div');
+    body.className = 'body';
+    const ul = document.createElement('ul');
+    m.items.forEach(t => {
+      const li = document.createElement('li');
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.addEventListener('change', update);
+      cb.addEventListener('click', e => e.stopPropagation());
+      li.appendChild(cb);
+      li.appendChild(document.createTextNode(t));
+      ul.appendChild(li);
+      boxes.push(cb);
+    });
+    const oral = document.createElement('div');
+    oral.className = 'oral';
+    oral.textContent = m.oral;
+    body.appendChild(ul);
+    body.appendChild(oral);
+    card.appendChild(head);
+    card.appendChild(focus);
+    card.appendChild(body);
+    card.addEventListener('click', () => card.classList.toggle('open'));
+    card._cbs = [...ul.querySelectorAll('input')];
+    tier.appendChild(card);
+    pyramid.appendChild(tier);
+  });
+
+  function update() {
+    const done = boxes.filter(b => b.checked).length;
+    const p = boxes.length ? Math.round(done / boxes.length * 100) : 0;
+    document.getElementById('fill').style.width = p + '%';
+    document.getElementById('pct').textContent = p + ' % terminé';
+    document.querySelectorAll('.card').forEach(c => {
+      const bs = c._cbs || [];
+      c.classList.toggle('done', bs.length > 0 && bs.every(b => b.checked));
+    });
+  }
+</script>
+</body>
+</html>
